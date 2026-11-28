@@ -1,0 +1,14 @@
+PROYECTO LOCAL - contiene credenciales originales. No publicar ni compartir sin retirar secretos.
+1. Abrir Docker Desktop y la carpeta CampusCloud en VS Code.
+2. Desde PowerShell: cd campus-cloud-project
+3. docker network inspect campusnetwork (si no existe: docker network create campusnetwork)
+4. docker compose config --quiet
+5. docker compose up -d sqlserver mongodb
+6. docker compose ps
+7. En SSMS conectar a localhost,14033 como sa usando MSSQL_SA_PASSWORD de campus-cloud-project/.env. Ejecutar 01, 02, 03 y 05 de sql en ese orden.
+8. Desde campus-cloud-project: docker cp ../mongo/01-inicializar.js campuscloud-mongodb:/tmp/01-inicializar.js
+9. docker exec -it campuscloud-mongodb mongosh -u admin -p --authenticationDatabase admin /tmp/01-inicializar.js (introducir MONGO_ROOT_PASSWORD de .env).
+10. cd ../api; npm ci; npm start
+11. En otra terminal: Invoke-RestMethod http://localhost:3000/estudiantes
+12. Probar /servicios, /catalogo y POST /solicitudes.
+No eliminar volumenes. Los usuarios existentes conservan sus claves. No se ha ejecutado Docker en el entorno de preparacion.
